@@ -18,3 +18,8 @@ out/
 # the pages actually load (23.4 MB of PNG vs 1.28 MB of WebP)
 images/products/*.png
 app/public/images/products/*.png
+
+# MotionSites skill: its example prompts and media are licensed for building
+# sites, not for redistribution, so they stay out of this public repo
+skills/motionsites-web-builder/examples/
+skills/motionsites-web-builder/media/

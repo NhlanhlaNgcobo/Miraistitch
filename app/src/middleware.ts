@@ -74,6 +74,13 @@ export async function middleware(request: NextRequest) {
     response = NextResponse.next({ request });
   }
 
+  // Demo mode: without Supabase configured there is no session to refresh. The
+  // demo routes (/, /app, /shop) run on browser-side sample data; the Supabase
+  // routes (/admin, /s) still need the env vars to work.
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    return response;
+  }
+
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
